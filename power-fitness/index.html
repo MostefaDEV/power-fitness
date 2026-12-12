@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power Fitness</title>
+<meta name="claude:search" content="Trilingual website for Power Fitness Club DZ, a gym chain with six branches in Annaba. Visitors switch between Arabic, French and English, find each branch on Google Maps, browse the weekly kids' group timetable by branch, see membership prices, read the gym rules, and see photos of the gyms. Red and black sports-club look, like a gym landing page or fitness club site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#141416;--bg3:#1d1d20;--red:#e30613;--red2:#b0040f;--ink:#f4f4f5;--mute:#a6a6ad;--line:#2a2a2e;--head:'Anton','Cairo',Impact,sans-serif;--body:'Inter','Cairo',system-ui,sans-serif}
+[dir=rtl]{--head:'Cairo',sans-serif;--body:'Cairo',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-weight:900;line-height:1.25}
+h2{font-size:clamp(34px,5vw,52px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.lead{color:var(--mute);max-width:62ch;margin:14px 0 0;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:4px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 16px var(--body)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+.btn:hover{background:var(--red2)}.btn.ghost:hover{background:#fff;color:#000}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:44px;width:auto;border-radius:4px}
+.brand b{display:none;font:400 22px/1 'Anton',Impact,sans-serif;letter-spacing:.02em}
+.brand b span{color:var(--red)}
+.links{display:flex;gap:22px;margin-inline-start:auto}
+.links a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.links a:hover{color:#fff}
+.lang{display:flex;background:var(--bg3);border-radius:4px;padding:3px}
+.lang button{min-width:44px;height:38px;border:0;background:none;color:var(--mute);font:700 14px var(--body);border-radius:3px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+.burger{display:none;width:44px;height:44px;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:900px){.links{display:none;position:absolute;top:68px;inset-inline:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{padding:14px 20px;border-top:1px solid var(--line)}.burger{display:block}.lang{margin-inline-start:auto}.brand b{display:none}}
+</style>
+<nav>
+ <div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.jpg" alt="Power Fitness Club DZ 23"><b>POWER <span>FITNESS</span></b></a>
+  <div class="links" id="links">
+   <a href="#clubs" data-i="nav_clubs">Nos salles</a>
+   <a href="#plans" data-i="nav_plans">Tarifs</a>
+   <a href="#kids" data-i="nav_kids">Planning enfants</a>
+   <a href="#rules" data-i="nav_rules">Règlement</a>
+   <a href="#gallery" data-i="nav_gallery">Galerie</a>
+   <a href="#shop" data-i="nav_shop">Boutique</a>
+   <a href="#contact" data-i="nav_contact">Contact</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+   <button data-l="ar" aria-pressed="false">ع</button>
+   <button data-l="fr" aria-pressed="true">FR</button>
+   <button data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+ </div>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(88vh,760px);display:grid;align-items:end;padding:0;background:#000 url(img/gym3.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.65) 45%,rgba(0,0,0,.15) 100%),linear-gradient(0deg,#0b0b0c 0%,transparent 35%)}
+[dir=rtl] .hero::before{background:linear-gradient(270deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.65) 45%,rgba(0,0,0,.15) 100%),linear-gradient(0deg,#0b0b0c 0%,transparent 35%)}
+.hero .wrap{position:relative;padding-block:120px 70px;width:100%}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:3px}
+.hero h1{font-size:clamp(52px,9vw,112px);margin:18px 0 0;max-width:11ch;text-transform:uppercase}
+[dir=rtl] .hero h1{text-transform:none;font-size:clamp(44px,7vw,84px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p{font-size:19px;color:#ddd;max-width:46ch;margin:18px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--red)}
+.stats div{padding:26px 20px;border-inline-end:1px solid rgba(255,255,255,.25)}
+.stats div:last-child{border:0}
+.stats b{display:block;font:400 clamp(36px,5vw,54px)/1 'Anton',Impact,sans-serif}
+.stats span{font-weight:600;font-size:15px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border:0}.stats div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.25)}}
+</style>
+<header class="hero" id="top">
+ <div class="wrap">
+  <span class="tag" data-i="hero_tag">Club DZ 23 · Annaba</span>
+  <h1 data-i="hero_h">Entraîne-toi <em>plus fort.</em></h1>
+  <p data-i="hero_p">6 salles à Annaba, du matériel professionnel Hoist, des coachs diplômés et des groupes encadrés pour les enfants dès 5 ans.</p>
+  <div class="cta">
+   <a class="btn" href="#clubs" data-i="hero_b1">Trouver ma salle</a>
+   <a class="btn ghost" href="#kids" data-i="hero_b2">Planning enfants</a>
+  </div>
+ </div>
+</header>
+<div class="stats">
+ <div><b>6</b><span data-i="st1">salles à Annaba</span></div>
+ <div><b>7/7</b><span data-i="st2">jours d'ouverture</span></div>
+ <div><b id="nGroups">0</b><span data-i="st3">groupes enfants / semaine</span></div>
+ <div><b>5+</b><span data-i="st4">ans, âge minimum</span></div>
+</div>
+
+<style>
+.disc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:40px}
+.disc div{background:var(--bg2);padding:26px 22px;border-top:3px solid var(--red)}
+.disc h3{font-size:24px;margin-bottom:8px}
+.disc p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.disc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.disc{grid-template-columns:1fr}}
+</style>
+<section>
+ <div class="wrap">
+  <h2 data-i="dis_h">Tout pour progresser</h2>
+  <div class="disc" id="disc"></div>
+ </div>
+</section>
+
+<style>
+#clubs{background:var(--bg2)}
+.clubs{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.map{position:sticky;top:90px;background:#101012;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#map{display:block;width:100%;height:min(72vh,600px);border:0;background:#141416}
+.mapbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-weight:600}
+.mapbar a{font-size:14px;text-decoration:none;color:var(--red);white-space:nowrap}
+.cards{display:grid;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;cursor:pointer;transition:border-color .2s}
+.card.on{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+[dir=rtl] .card.on{box-shadow:inset -4px 0 0 var(--red)}
+.num{grid-row:span 4;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:400 22px Anton,Impact,sans-serif}
+.card h3{font-size:24px}
+.card .addr{color:var(--mute);font-size:15px}
+.card .hrs{font-size:14px}
+.card .hrs b{color:#fff}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.card .acts a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:3px;background:var(--bg3);min-height:40px;display:inline-flex;align-items:center}
+.card .acts a:hover{background:var(--red)}
+@media(max-width:900px){.clubs{grid-template-columns:1fr}.map{position:static}#map{height:360px}}
+</style>
+<section id="clubs">
+ <div class="wrap">
+  <h2 data-i="cl_h">Nos 6 salles à Annaba</h2>
+  <p class="lead" data-i="cl_p">Un abonnement, six adresses. Touchez une salle pour la voir sur Google Maps et obtenir l'itinéraire.</p>
+  <div class="clubs">
+   <div class="map" id="mapbox"><iframe id="map" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="mapbar"><span id="mapname"></span><a id="mapopen" target="_blank" rel="noopener"></a></div></div>
+   <div class="cards" id="cards"></div>
+  </div>
+  <p class="note" data-i="sample1">Positions, horaires et téléphones issus de Google Maps.</p>
+ </div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;align-items:stretch}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.hot{background:var(--red);border-color:var(--red)}
+.plan .badge{position:absolute;top:-13px;inset-inline-start:24px;background:#fff;color:#000;font-weight:700;font-size:13px;padding:4px 10px;border-radius:3px}
+.plan h3{font-size:26px}
+.price{font:400 54px/1 'Anton',Impact,sans-serif}
+.price small{font:700 18px var(--body);margin-inline-start:6px}
+.plan p{margin:0;color:var(--mute);font-size:15px}
+.plan.hot p{color:#fff;opacity:.9}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px;flex:1}
+.plan li{display:flex;gap:10px;align-items:baseline}
+.plan li i{font-style:normal;font-weight:700;color:var(--red);flex:none}
+.plan li.no{color:var(--mute)}.plan li.no i{color:var(--mute)}
+.plan.hot li i{color:#fff}
+.plan .btn{justify-content:center}
+.plan.hot .btn{background:#000}.plan.hot .btn:hover{background:#fff;color:#000}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:520px){.plans{grid-template-columns:1fr}}
+</style>
+<section id="plans">
+ <div class="wrap">
+  <h2 data-i="p_h">Nos abonnements</h2>
+  <p class="lead" data-i="p_p">Choisissez une activité dans votre salle, ou passez à l'abonnement Power pour vous entraîner dans les 6 salles.</p>
+  <div class="plans" id="plist"></div>
+ </div>
+</section>
+
+<style>
+.ktop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.kimg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.kimg img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.kimg img+img{margin-top:40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 18px}
+.bar button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{background:var(--bg2);border-radius:6px;padding:12px 10px;min-height:150px}
+.day h4{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.day.off{opacity:.5}
+.slot{border-radius:4px;padding:9px 10px;margin-bottom:6px;font-size:13px;line-height:1.35;background:var(--bg3);border-inline-start:3px solid var(--c)}
+.slot b{display:block;font-size:14px;color:#fff}
+.slot span{color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--c);margin-inline-end:6px;vertical-align:-1px}
+@media(max-width:1000px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}}
+@media(max-width:800px){.ktop{grid-template-columns:1fr}}
+@media(max-width:420px){.week{grid-template-columns:1fr}}
+</style>
+<section id="kids">
+ <div class="wrap">
+  <div class="ktop">
+   <div>
+    <span class="tag" data-i="k_tag">Enfants &amp; ados</span>
+    <h2 style="margin-top:14px" data-i="k_h">Le planning des groupes enfants</h2>
+    <p class="lead" data-i="k_p">Danse classique, grappling, karaté, gymnastique et boxe éducative : des groupes par âge, encadrés par des coachs diplômés, dans un espace séparé des adultes.</p>
+   </div>
+   <div class="kimg"><img src="img/girls.jpg" alt="" loading="lazy"><img src="img/boys.jpg" alt="" loading="lazy"></div>
+  </div>
+  <div class="bar" id="kbar" role="group"></div>
+  <div class="week" id="week"></div>
+  <div class="legend" id="legend"></div>
+  <p class="note" data-i="sample2">Planning d'exemple, à remplacer par vos vrais groupes.</p>
+ </div>
+</section>
+
+<style>
+.rhead{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+.rules{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;counter-reset:r}
+.rules li{counter-increment:r;background:var(--bg2);padding:24px 22px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+.rules li::before{content:counter(r);width:42px;height:42px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:400 20px Anton,Impact,sans-serif}
+.rules b{display:block;font-size:17px;margin-bottom:4px}
+.rules span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rules{grid-template-columns:1fr}}
+</style>
+<section id="rules">
+ <div class="wrap">
+  <div class="rhead">
+   <div><h2 data-i="r_h">Règlement intérieur</h2><p class="lead" data-i="r_p">Pour que chacun s'entraîne dans de bonnes conditions, ces règles s'appliquent dans nos 6 salles.</p></div>
+   <a class="btn ghost" href="reglement-power-fitness.pdf" target="_blank" rel="noopener" data-i="r_b">Télécharger le règlement (PDF)</a>
+  </div>
+  <ol class="rules" id="rlist"></ol>
+ </div>
+</section>
+
+<style>
+#gallery{background:var(--bg2)}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:8px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(78%,720px);margin:0;scroll-snap-align:start;position:relative}
+.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block}
+.gal figcaption{position:absolute;inset-inline-start:14px;bottom:14px;background:rgba(0,0,0,.75);padding:6px 12px;border-radius:3px;font-weight:600;font-size:15px}
+.ghead{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:#fff;font-size:20px;cursor:pointer}
+.arrows button:hover{background:var(--red);border-color:var(--red)}
+[dir=rtl] .arrows button{transform:scaleX(-1)}
+</style>
+<section id="gallery">
+ <div class="wrap">
+  <div class="ghead">
+   <h2 data-i="g_h">À l'intérieur de nos salles</h2>
+   <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0"></div>
+ </div>
+</section>
+
+<style>
+.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.shop img{width:100%;border-radius:6px;aspect-ratio:3/2;object-fit:cover}
+.shop ul{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:10px}
+.shop li{padding-inline-start:26px;position:relative}
+.shop li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:12px;height:12px;background:var(--red);border-radius:2px}
+@media(max-width:800px){.shop{grid-template-columns:1fr}}
+</style>
+<section id="shop">
+ <div class="wrap shop">
+  <div>
+   <h2 data-i="s_h">Boutique nutrition</h2>
+   <p class="lead" data-i="s_p">Protéines, gainers, flocons d'avoine et compléments disponibles à l'accueil de nos salles. Nos coachs vous conseillent selon votre objectif.</p>
+   <ul><li data-i="s_1">Whey, isolats et gainers de grandes marques</li><li data-i="s_2">Conseils gratuits de nos coachs</li><li data-i="s_3">Retrait immédiat en salle</li></ul>
+   <a class="btn" href="#contact" data-i="s_b">Demander un conseil</a>
+  </div>
+  <img src="img/products.jpg" alt="" loading="lazy">
+ </div>
+</section>
+
+<style>
+#contact{background:var(--red);padding:70px 0}
+.ct{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+#contact h2{max-width:16ch}
+#contact .lead{color:#fff;opacity:.9}
+#contact .btn{background:#000}#contact .btn:hover{background:#fff;color:#000}
+.cbox{display:grid;gap:10px;font-weight:600;font-size:18px}
+.cbox a{text-decoration:none}
+footer{padding:34px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer img{height:40px;width:auto;border-radius:3px}
+</style>
+<section id="contact">
+ <div class="wrap ct">
+  <div>
+   <h2 data-i="c_h">Première séance offerte</h2>
+   <p class="lead" data-i="c_p">Passez dans la salle la plus proche ou appelez-nous pour inscrire votre enfant.</p>
+  </div>
+  <div class="cbox">
+   <span>☎ 0555 00 00 00</span>
+   <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook · Power Fitness Club DZ</a>
+   <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram · @powerfitness23</a>
+  </div>
+ </div>
+</section>
+<footer>
+ <div class="wrap">
+  <img src="img/logo.jpg" alt="Power Fitness">
+  <span>© 2026 Power Fitness Club DZ · Annaba</span>
+  <span data-i="f_r">Coordonnées d'exemple</span>
+ </div>
+</footer>
+
+<script>
+{
+const T={
+fr:{nav_plans:"Tarifs",p_h:"Nos abonnements",p_p:"Choisissez une activité dans votre salle, ou passez à l'abonnement Power pour vous entraîner dans les 6 salles.",plans:[{"n": "Musculation", "pr": "3 000", "d": "Accès musculation dans la salle où vous êtes inscrit.", "f": [[1, "Plateau musculation"], [0, "Cardio"], [0, "Accès aux autres salles"]]}, {"n": "Cardio", "pr": "3 000", "d": "Accès cardio dans la salle où vous êtes inscrit.", "f": [[1, "Espace cardio"], [0, "Musculation"], [0, "Accès aux autres salles"]]}, {"n": "Power", "pr": "4 500", "hot": "Le plus complet", "d": "Musculation et cardio, dans toutes nos salles.", "f": [[1, "Plateau musculation"], [1, "Espace cardio"], [1, "Accès aux 6 salles d'Annaba"]]}, {"n": "Enfants", "pr": "2 500", "d": "Accès à tous les groupes enfants.", "f": [[1, "Tous les groupes enfants"], [1, "Coachs encadrants"], [1, "Voir le planning ci-dessous"]]}],join:"S'inscrire",nav_rules:"Règlement",r_h:"Règlement intérieur",r_p:"Pour que chacun s'entraîne dans de bonnes conditions, ces règles s'appliquent dans nos 6 salles.",r_b:"Télécharger le règlement (PDF)",rules:[["Respect", "Respect de tous sans exception. Les disputes et les grossièretés entraînent l'exclusion. En cas de différend, adressez-vous au coach ou aux responsables de la salle."], ["Durée des séances", "Une séance ne dépasse pas 2 h 30 pour les femmes."], ["Chaussures propres", "Une paire de chaussures de sport propres, réservée à l'entraînement et portée uniquement dans la salle."], ["Serviette obligatoire", "L'utilisation d'une serviette est obligatoire pendant l'entraînement."], ["Interdiction de fumer", "Il est interdit de fumer dans la salle, chemma comprise."], ["Ni nourriture ni café", "La nourriture et le café ne sont pas autorisés dans la salle."], ["Vestiaires", "Les vêtements se rangent dans les casiers prévus, fermés par un cadenas. Rien ne doit être accroché aux portes, posé au sol ou laissé à l'accueil."], ["Matériel", "Ne déplacez pas le matériel et remettez les appareils à leur place après usage."], ["Douches", "La durée de la douche est limitée à 3 minutes."]],nav_clubs:"Nos salles",nav_kids:"Planning enfants",nav_gallery:"Galerie",nav_shop:"Boutique",nav_contact:"Contact",
+hero_tag:"Club DZ 23 · Annaba",hero_h:"Entraîne-toi <em>plus fort.</em>",hero_p:"6 salles à Annaba, du matériel professionnel Hoist, des coachs diplômés et des groupes encadrés pour les enfants dès 5 ans.",hero_b1:"Trouver ma salle",hero_b2:"Planning enfants",
+st1:"salles à Annaba",st2:"jours d'ouverture",st3:"groupes enfants / semaine",st4:"ans, âge minimum",
+dis_h:"Tout pour progresser",
+cl_h:"Nos 6 salles à Annaba",cl_p:"Un abonnement, six adresses. Touchez une salle pour la voir sur Google Maps et obtenir l'itinéraire.",sample1:"Positions, horaires et téléphones issus de Google Maps.",
+k_tag:"Enfants & ados",k_h:"Le planning des groupes enfants",k_p:"Danse classique, grappling, karaté, gymnastique et boxe éducative : des groupes par âge, encadrés par des coachs diplômés, dans un espace séparé des adultes.",sample2:"Planning d'exemple, à remplacer par vos vrais groupes.",
+g_h:"À l'intérieur de nos salles",s_h:"Boutique nutrition",s_p:"Protéines, gainers, flocons d'avoine et compléments disponibles à l'accueil de nos salles. Nos coachs vous conseillent selon votre objectif.",s_1:"Whey, isolats et gainers de grandes marques",s_2:"Conseils gratuits de nos coachs",s_3:"Retrait immédiat en salle",s_b:"Demander un conseil",
+c_h:"Première séance offerte",c_p:"Passez dans la salle la plus proche ou appelez-nous pour inscrire votre enfant.",f_r:"Coordonnées d'exemple",
+hours:"Horaires",wk:"Sam – Jeu",fri:"Vendredi",closed:"Fermé",route:"Itinéraire",open:"Ouvrir dans Google Maps",call:"Appeler",all:"Toutes les salles",off:"Repos",yrs:"ans",none:"—",
+days:["Samedi","Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi"],
+disc:[["Musculation","Plateau Hoist complet, charges libres, racks et zone fonctionnelle."],["Cardio & RPM","Tapis, elliptiques et vélos Inspire IC2 pour les cours de RPM."],["Sports de combat","Tatamis, MMA, grappling, boxe et karaté pour tous niveaux."],["Danse & enfants","Salle parquet pour la danse classique et les groupes enfants."]],
+acts:{ballet:"Danse classique",grap:"Grappling / MMA",kara:"Karaté",gym:"Gymnastique",boxe:"Boxe éducative"},
+gal:["Plateau fonctionnel","Espace musculation","Salle RPM","Danse classique enfants","Tatamis combat","Boutique nutrition"]},
+en:{nav_plans:"Pricing",p_h:"Our memberships",p_p:"Pick one activity at your gym, or go Power to train at all 6 gyms.",plans:[{"n": "Strength", "pr": "3,000", "d": "Strength training at the gym you signed up at.", "f": [[1, "Strength floor"], [0, "Cardio"], [0, "Access to other gyms"]]}, {"n": "Cardio", "pr": "3,000", "d": "Cardio at the gym you signed up at.", "f": [[1, "Cardio area"], [0, "Strength"], [0, "Access to other gyms"]]}, {"n": "Power", "pr": "4,500", "hot": "Best value", "d": "Strength and cardio, at every one of our gyms.", "f": [[1, "Strength floor"], [1, "Cardio area"], [1, "Access to all 6 gyms in Annaba"]]}, {"n": "Kids", "pr": "2,500", "d": "Access to all kids groups.", "f": [[1, "All kids groups"], [1, "Supervised by coaches"], [1, "See the schedule below"]]}],join:"Sign up",nav_rules:"Rules",r_h:"Gym rules",r_p:"So everyone can train in good conditions, these rules apply in all 6 of our gyms.",r_b:"Download the rules (PDF)",rules:[["Respect", "Respect everyone, without exception. Fighting or foul language means expulsion. If any dispute arises, contact the coach or the gym staff."], ["Session length", "A training session must not exceed 2.5 hours for women."], ["Clean shoes", "Bring a clean pair of sports shoes kept for training and worn only inside the gym."], ["Towel required", "Using a towel during training is mandatory."], ["No smoking", "Smoking is forbidden inside the gym, including chemma (snuff)."], ["No food or coffee", "Food and coffee are not allowed inside the gym."], ["Lockers", "Clothes go in the lockers provided, closed with a padlock. Nothing may be hung on doors, left on the floor or at reception."], ["Equipment", "Don't move equipment around, and put machines back in place after use."], ["Showers", "Shower time is limited to 3 minutes."]],nav_clubs:"Our gyms",nav_kids:"Kids schedule",nav_gallery:"Gallery",nav_shop:"Shop",nav_contact:"Contact",
+hero_tag:"Club DZ 23 · Annaba",hero_h:"Train <em>harder.</em>",hero_p:"6 gyms across Annaba, professional Hoist equipment, certified coaches and supervised groups for kids from age 5.",hero_b1:"Find my gym",hero_b2:"Kids schedule",
+st1:"gyms in Annaba",st2:"days a week",st3:"kids groups / week",st4:"years, minimum age",
+dis_h:"Everything you need to progress",
+cl_h:"Our 6 gyms in Annaba",cl_p:"One membership, six locations. Tap a gym to see it on Google Maps and get directions.",sample1:"Locations, hours and phone numbers from Google Maps.",
+k_tag:"Kids & teens",k_h:"Kids groups schedule",k_p:"Ballet, grappling, karate, gymnastics and youth boxing: age-based groups led by certified coaches, in a space apart from adults.",sample2:"Sample schedule, replace with your real groups.",
+g_h:"Inside our gyms",s_h:"Nutrition shop",s_p:"Protein, gainers, oats and supplements available at the front desk of our gyms. Our coaches will advise you based on your goal.",s_1:"Whey, isolates and gainers from top brands",s_2:"Free advice from our coaches",s_3:"Take it home the same day",s_b:"Ask for advice",
+c_h:"Your first session is free",c_p:"Drop by your nearest gym or call us to sign up your child.",f_r:"Sample contact details",
+hours:"Hours",wk:"Sat – Thu",fri:"Friday",closed:"Closed",route:"Directions",open:"Open in Google Maps",call:"Call",all:"All gyms",off:"Rest day",yrs:"yrs",none:"—",
+days:["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],
+disc:[["Strength","Full Hoist floor, free weights, racks and a functional zone."],["Cardio & RPM","Treadmills, ellipticals and Inspire IC2 bikes for RPM classes."],["Combat sports","Mats for MMA, grappling, boxing and karate, all levels."],["Dance & kids","Wooden-floor studio for ballet and kids groups."]],
+acts:{ballet:"Ballet",grap:"Grappling / MMA",kara:"Karate",gym:"Gymnastics",boxe:"Youth boxing"},
+gal:["Functional floor","Strength area","RPM studio","Kids ballet","Combat mats","Nutrition shop"]},
+ar:{nav_plans:"الأسعار",p_h:"اشتراكاتنا",p_p:"اختر نشاطاً واحداً في قاعتك، أو اشترك في Power لتتدرب في القاعات الست.",plans:[{"n": "كمال الأجسام", "pr": "3000", "d": "التدرب على كمال الأجسام في القاعة التي سجلت فيها فقط.", "f": [[1, "فضاء كمال الأجسام"], [0, "الكارديو"], [0, "الدخول إلى القاعات الأخرى"]]}, {"n": "كارديو", "pr": "3000", "d": "التدرب على الكارديو في القاعة التي سجلت فيها فقط.", "f": [[1, "فضاء الكارديو"], [0, "كمال الأجسام"], [0, "الدخول إلى القاعات الأخرى"]]}, {"n": "Power", "pr": "4500", "hot": "الأكثر شمولاً", "d": "كمال الأجسام والكارديو في كل قاعاتنا.", "f": [[1, "فضاء كمال الأجسام"], [1, "فضاء الكارديو"], [1, "الدخول إلى القاعات الست في عنابة"]]}, {"n": "الأطفال", "pr": "2500", "d": "الدخول إلى كل أفواج الأطفال.", "f": [[1, "كل أفواج الأطفال"], [1, "تأطير من المدربين"], [1, "البرنامج في الأسفل"]]}],join:"سجّل الآن",nav_rules:"القانون الداخلي",r_h:"القانون الداخلي للقاعة",r_p:"حتى يتدرب الجميع في ظروف جيدة، تُطبق هذه القواعد في قاعاتنا الست.",r_b:"تحميل القانون الداخلي (PDF)",rules:[["الاحترام", "احترام الجميع داخل القاعة دون استثناء، كما أن الشجار والتفوه بالكلام الفاحش داخل القاعة يعرض صاحبه للطرد. وفي حالة حدوث أي خلاف يرجى الاتصال بالمدرب أو المشرفين على القاعة."], ["مدة الحصة", "مدة الحصة الرياضية لا تتجاوز الساعتين ونصف للنساء."], ["الحذاء الرياضي", "تخصيص حذاء رياضي نظيف للتدرب داخل القاعة وارتداؤه داخل القاعة."], ["المنشفة", "ضرورة استعمال منشفة أثناء التدريب."], ["ممنوع التدخين", "التدخين ممنوع داخل القاعة وخاصة الشمة."], ["الأكل والقهوة", "لا يسمح بإدخال الأكل والقهوة داخل القاعة."], ["الملابس", "توضع الملابس داخل الأماكن المخصصة لها مع استعمال القفل، ولا يسمح بتعليق أي شيء فوق الأبواب أو على الأرض أو في الاستقبال."], ["العتاد الرياضي", "لا يسمح بتغيير العتاد الرياضي من مكانه، ويجب إعادة الأجهزة إلى مكانها بعد استعمالها."], ["الاستحمام", "مدة الاستحمام 3 دقائق."]],nav_clubs:"قاعاتنا",nav_kids:"برنامج الأطفال",nav_gallery:"الصور",nav_shop:"المتجر",nav_contact:"اتصل بنا",
+hero_tag:"Club DZ 23 · عنابة",hero_h:"تدرّب <em>بقوة أكبر.</em>",hero_p:"6 قاعات في عنابة، معدات Hoist احترافية، مدربون معتمدون وأفواج مؤطرة للأطفال ابتداءً من 5 سنوات.",hero_b1:"اعثر على قاعتي",hero_b2:"برنامج الأطفال",
+st1:"قاعات في عنابة",st2:"أيام في الأسبوع",st3:"فوجاً للأطفال أسبوعياً",st4:"سنوات، السن الأدنى",
+dis_h:"كل ما تحتاجه للتقدم",
+cl_h:"قاعاتنا الست في عنابة",cl_p:"اشتراك واحد، ست عناوين. اضغط على قاعة لرؤيتها على خرائط Google ومعرفة الطريق إليها.",sample1:"المواقع والأوقات وأرقام الهاتف من خرائط Google.",
+k_tag:"أطفال ومراهقون",k_h:"برنامج أفواج الأطفال",k_p:"رقص كلاسيكي، مصارعة، كاراتيه، جمباز وملاكمة تربوية: أفواج حسب السن يؤطرها مدربون معتمدون في فضاء منفصل عن الكبار.",sample2:"برنامج للتوضيح، استبدله بأفواجك الحقيقية.",
+g_h:"داخل قاعاتنا",s_h:"متجر التغذية",s_p:"بروتين، مكملات لزيادة الوزن، شوفان ومكملات غذائية متوفرة في استقبال قاعاتنا. مدربونا ينصحونك حسب هدفك.",s_1:"واي بروتين وأيزولات وغينر من أفضل العلامات",s_2:"نصائح مجانية من مدربينا",s_3:"استلام فوري في القاعة",s_b:"اطلب نصيحة",
+c_h:"الحصة الأولى مجانية",c_p:"زر أقرب قاعة إليك أو اتصل بنا لتسجيل طفلك.",f_r:"معلومات اتصال للتوضيح",
+hours:"الأوقات",wk:"السبت – الخميس",fri:"الجمعة",closed:"مغلق",route:"الاتجاهات",open:"افتح في خرائط Google",call:"اتصال",all:"كل القاعات",off:"راحة",yrs:"سنة",none:"—",
+days:["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],
+disc:[["كمال الأجسام","أجهزة Hoist كاملة، أوزان حرة، رفوف ومنطقة تدريب وظيفي."],["كارديو و RPM","أجهزة مشي، إهليلجية ودراجات Inspire IC2 لحصص RPM."],["رياضات القتال","بساط للـ MMA والمصارعة والملاكمة والكاراتيه لكل المستويات."],["الرقص والأطفال","قاعة بأرضية خشبية للرقص الكلاسيكي وأفواج الأطفال."]],
+acts:{ballet:"رقص كلاسيكي",grap:"مصارعة / MMA",kara:"كاراتيه",gym:"جمباز",boxe:"ملاكمة تربوية"},
+gal:["منطقة التدريب الوظيفي","فضاء كمال الأجسام","قاعة RPM","الرقص الكلاسيكي للأطفال","بساط رياضات القتال","متجر التغذية"]}
+};
+const COL={ballet:"#ff5fa2",grap:"#e30613",kara:"#f5c518",gym:"#3fb6ff",boxe:"#9b7bff"};
+
+/* Branches — positions, phones and hours from Google Maps. h:[Sat–Thu, Friday] (null Friday = closed). url = your own Google Maps link (used for Directions). */
+const CLUBS=[
+ {id:1,n:{fr:"Power Valmascort",en:"Power Valmascort",ar:"باور فالمسكور"},a:"Bd Seddik Benyahia, Valmascort, Annaba",lat:36.920105,lng:7.753405,ph:"0770 96 48 09",h:["06:00 – 23:00","06:00 – 23:00"]},
+ {id:2,n:{fr:"Power Transformateur",en:"Power Transformateur",ar:"باور الترانسفورماتور"},a:"Av. Ben Boulaïd Mustapha, Annaba",lat:36.912102,lng:7.762301,ph:"0660 86 62 20",h:["06:00 – 23:00",null]},
+ {id:3,n:{fr:"Power El Hadjar",en:"Power El Hadjar",ar:"باور الحجار"},a:"El Hadjar, Annaba",lat:36.801600,lng:7.732190,ph:"0670 02 01 88",h:["06:00 – 22:00","14:00 – 19:00"]},
+ {id:4,n:{fr:"Power Les Allemands",en:"Power Les Allemands",ar:"باور لي زالمان"},a:"Rue Plaine Ouest, Les Allemands, Annaba",lat:36.892846,lng:7.727760,ph:"",h:["06:00 – 00:00","06:00 – 00:00"]},
+ {id:5,n:{fr:"Power Edardara",en:"Power Edardara",ar:"باور الدردارة"},a:"Edardara, Annaba",lat:36.895685,lng:7.730249,ph:"",h:null,url:"https://maps.app.goo.gl/okt59ypRQgcuLBqt5"},
+ {id:6,n:{fr:"Power El Bouni",en:"Power El Bouni",ar:"باور البوني"},a:"Power Plus, El Bouni, Annaba",lat:36.851581,lng:7.745289,ph:"",h:null,url:"https://maps.app.goo.gl/Lg1rXLpmdPj9k1U4A"}
+];
+/* Sample kids groups: [club, day(0=Sat..6=Fri), start, end, activity, age] */
+const G=[
+ [1,0,"10:00","11:00","ballet","5–8"],[1,0,"14:00","15:30","grap","8–12"],[1,2,"17:00","18:00","ballet","9–12"],[1,3,"17:30","19:00","grap","12–16"],[1,4,"17:00","18:00","gym","5–9"],[1,5,"10:00","11:30","kara","6–10"],
+ [2,0,"09:00","10:30","kara","6–10"],[2,1,"17:00","18:00","gym","5–9"],[2,3,"17:00","18:30","boxe","12–16"],[2,5,"14:00","15:00","ballet","5–8"],
+ [3,1,"17:00","18:30","grap","8–12"],[3,4,"17:00","18:00","kara","6–10"],[3,0,"15:00","16:30","boxe","12–16"],
+ [4,0,"10:00","11:00","gym","5–9"],[4,2,"17:00","18:30","kara","10–14"],[4,5,"09:30","10:30","ballet","5–8"],
+ [5,1,"16:30","17:30","ballet","9–12"],[5,3,"17:00","18:00","gym","5–9"],[5,5,"15:00","16:30","grap","12–16"],
+ [6,0,"14:00","15:30","boxe","12–16"],[6,2,"17:00","18:00","kara","6–10"],[6,4,"17:30","19:00","grap","8–12"]
+];
+const $=s=>document.querySelector(s);
+let L="fr",club=0,sel=1;
+try{L=localStorage.getItem("pf_lang")||new URLSearchParams("").get("x")||"fr"}catch(e){}
+if(!T[L])L="fr";
+$("#nGroups").textContent=G.length;
+
+function renderClubs(){
+ const t=T[L];
+ $("#cards").innerHTML=CLUBS.map(c=>`<article class="card${c.id==sel?" on":""}" data-id="${c.id}">
+  <div class="num">${c.id}</div><h3>${c.n[L]}</h3>
+  <div class="addr">${c.a}</div>
+  ${c.h?`<div class="hrs">${t.hours}: ${t.wk} <b dir="ltr">${c.h[0]}</b> · ${t.fri} <b dir="ltr">${c.h[1]||t.closed}</b></div>`:""}
+  <div class="acts"><a href="${c.url||`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`}" target="_blank" rel="noopener">${t.route} ↗</a>${c.ph?`<a href="tel:${c.ph.replace(/ /g,"")}">${t.call} · <span dir="ltr">${c.ph}</span></a>`:""}</div>
+ </article>`).join("");
+}
+function renderKids(){
+ const t=T[L];
+ $("#kbar").innerHTML=[0,...CLUBS.map(c=>c.id)].map(id=>`<button data-c="${id}" aria-pressed="${id==club}">${id?id+" · "+CLUBS[id-1].n[L]:t.all}</button>`).join("");
+ const list=G.filter(g=>!club||g[0]==club).sort((a,b)=>a[2].localeCompare(b[2]));
+ $("#week").innerHTML=t.days.map((d,i)=>{
+  const s=list.filter(g=>g[1]==i);
+  return `<div class="day${s.length?"":" off"}"><h4>${d}</h4>${s.length?s.map(g=>`<div class="slot" style="--c:${COL[g[4]]}"><b>${t.acts[g[4]]}</b><span dir="ltr">${g[2]}–${g[3]}</span> · ${g[5]} ${t.yrs}${club?"":`<br><span>#${g[0]} ${CLUBS[g[0]-1].n[L]}</span>`}</div>`).join(""):`<span style="color:var(--mute);font-size:14px">${t.off}</span>`}</div>`;
+ }).join("");
+ $("#legend").innerHTML=Object.keys(COL).map(k=>`<span style="--c:${COL[k]}"><i></i>${t.acts[k]}</span>`).join("");
+}
+const PH=["gym3","gym2","gym1","girls","boys","products"];
+function renderGal(){$("#gal").innerHTML=PH.map((p,i)=>`<figure><img src="img/${p}.jpg" alt="${T[L].gal[i]}" loading="lazy"><figcaption>${T[L].gal[i]}</figcaption></figure>`).join("")}
+function apply(){
+ const t=T[L];
+ document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(v!=null)e.innerHTML=v});
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==L));
+ $("#disc").innerHTML=t.disc.map(d=>`<div><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join("");
+ $("#rlist").innerHTML=t.rules.map(r=>`<li><div><b>${r[0]}</b><span>${r[1]}</span></div></li>`).join("");
+ $("#plist").innerHTML=t.plans.map(p=>`<div class="plan${p.hot?" hot":""}">${p.hot?`<span class="badge">${p.hot}</span>`:""}<h3>${p.n}</h3><div class="price"><span dir="ltr">${p.pr}</span><small>${L=="ar"?"دج":"DA"}</small></div><p>${p.d}</p><ul>${p.f.map(f=>`<li class="${f[0]?"":"no"}"><i>${f[0]?"✓":"✕"}</i>${f[1]}</li>`).join("")}</ul><a class="btn" href="#contact">${t.join}</a></div>`).join("");
+ renderClubs();showMap();renderKids();renderGal();
+ try{localStorage.setItem("pf_lang",L)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;apply()}));
+function showMap(){const c=CLUBS[sel-1];
+ const src=`https://maps.google.com/maps?q=${c.lat},${c.lng}&z=16&hl=${L}&output=embed`;
+ const f=$("#map");if(f.getAttribute("src")!==src)f.setAttribute("src",src);
+ $("#mapname").textContent=c.n[L];
+ const o=$("#mapopen");o.href=c.url||`https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}`;o.textContent=T[L].open+" ↗"}
+function pick(id){sel=+id;renderClubs();showMap();if(innerWidth<=900)$("#mapbox").scrollIntoView({block:"start",behavior:"smooth"})}
+$("#cards").addEventListener("click",e=>{if(e.target.closest("a"))return;const c=e.target.closest(".card");if(c)pick(c.dataset.id)});
+$("#kbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b){club=+b.dataset.c;renderKids()}});
+const gal=$("#gal");
+const step=d=>{const w=gal.querySelector("figure").offsetWidth+12;gal.scrollBy({left:(L=="ar"?-d:d)*w,behavior:"smooth"})};
+$("#prev").addEventListener("click",()=>step(-1));$("#next").addEventListener("click",()=>step(1));
+gal.addEventListener("keydown",e=>{if(e.key=="ArrowRight"){e.preventDefault();step(L=="ar"?-1:1)}if(e.key=="ArrowLeft"){e.preventDefault();step(L=="ar"?1:-1)}});
+const bg=$("#burger"),lk=$("#links");
+bg.addEventListener("click",()=>{const o=lk.classList.toggle("open");bg.setAttribute("aria-expanded",o)});
+lk.addEventListener("click",e=>{if(e.target.closest("a")){lk.classList.remove("open");bg.setAttribute("aria-expanded",false)}});
+apply();
+}
+</script>
+</body>
+</html>

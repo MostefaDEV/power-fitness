@@ -1,0 +1,8 @@
+{
+  "name": "power-fitness",
+  "version": "1.0.0",
+  "description": "Power Fitness Club DZ 23 website (Annaba) - AR / FR / EN",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
