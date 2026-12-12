@@ -335,14 +335,14 @@ gal:["منطقة التدريب الوظيفي","فضاء كمال الأجسا�
 };
 const COL={ballet:"#ff5fa2",grap:"#e30613",kara:"#f5c518",gym:"#3fb6ff",boxe:"#9b7bff"};
 
-/* Branches — positions, phones and hours from Google Maps. h:[Sat–Thu, Friday] (null Friday = closed); add missing ones here. */
+/* Branches — positions, phones and hours from Google Maps. h:[Sat–Thu, Friday] (null Friday = closed). url = your own Google Maps link (used for Directions). */
 const CLUBS=[
- {id:1,n:{fr:"Valmascort",en:"Valmascort",ar:"فالمسكور"},a:"Bd Seddik Benyahia, Valmascort, Annaba",lat:36.920105,lng:7.753405,ph:"0770 96 48 09",h:["06:00 – 23:00","06:00 – 23:00"]},
- {id:2,n:{fr:"Transformateur",en:"Transformateur",ar:"الترانسفورماتور"},a:"Av. Ben Boulaïd Mustapha, Annaba",lat:36.912102,lng:7.762301,ph:"0660 86 62 20",h:["06:00 – 23:00",null]},
- {id:3,n:{fr:"Les Allemands",en:"Les Allemands",ar:"لي زالمان"},a:"Rue Plaine Ouest, Les Allemands, Annaba",lat:36.892846,lng:7.727760,ph:"",h:["06:00 – 00:00","06:00 – 00:00"]},
- {id:4,n:{fr:"Edardar",en:"Edardar",ar:"الدردارة"},a:"Derdara, Annaba",lat:36.895685,lng:7.730249,ph:"",h:null},
- {id:5,n:{fr:"El Bouni",en:"El Bouni",ar:"البوني"},a:"Power Plus, El Bouni, Annaba",lat:36.851581,lng:7.745289,ph:"",h:null},
- {id:6,n:{fr:"El Hadjar",en:"El Hadjar",ar:"الحجار"},a:"El Hadjar, Annaba",lat:36.801600,lng:7.732190,ph:"0670 02 01 88",h:["06:00 – 22:00","14:00 – 19:00"]}
+ {id:1,n:{fr:"Power Valmascort",en:"Power Valmascort",ar:"باور فالمسكور"},a:"Bd Seddik Benyahia, Valmascort, Annaba",lat:36.920105,lng:7.753405,ph:"0770 96 48 09",h:["06:00 – 23:00","06:00 – 23:00"]},
+ {id:2,n:{fr:"Power Transformateur",en:"Power Transformateur",ar:"باور الترانسفورماتور"},a:"Av. Ben Boulaïd Mustapha, Annaba",lat:36.912102,lng:7.762301,ph:"0660 86 62 20",h:["06:00 – 23:00",null]},
+ {id:3,n:{fr:"Power El Hadjar",en:"Power El Hadjar",ar:"باور الحجار"},a:"El Hadjar, Annaba",lat:36.801600,lng:7.732190,ph:"0670 02 01 88",h:["06:00 – 22:00","14:00 – 19:00"]},
+ {id:4,n:{fr:"Power Les Allemands",en:"Power Les Allemands",ar:"باور لي زالمان"},a:"Rue Plaine Ouest, Les Allemands, Annaba",lat:36.892846,lng:7.727760,ph:"",h:["06:00 – 00:00","06:00 – 00:00"]},
+ {id:5,n:{fr:"Power Edardara",en:"Power Edardara",ar:"باور الدردارة"},a:"Edardara, Annaba",lat:36.895685,lng:7.730249,ph:"",h:null,url:"https://maps.app.goo.gl/okt59ypRQgcuLBqt5"},
+ {id:6,n:{fr:"Power El Bouni",en:"Power El Bouni",ar:"باور البوني"},a:"Power Plus, El Bouni, Annaba",lat:36.851581,lng:7.745289,ph:"",h:null,url:"https://maps.app.goo.gl/Lg1rXLpmdPj9k1U4A"}
 ];
 /* Sample kids groups: [club, day(0=Sat..6=Fri), start, end, activity, age] */
 const G=[
@@ -362,10 +362,10 @@ $("#nGroups").textContent=G.length;
 function renderClubs(){
  const t=T[L];
  $("#cards").innerHTML=CLUBS.map(c=>`<article class="card${c.id==sel?" on":""}" data-id="${c.id}">
-  <div class="num">${c.id}</div><h3>Power Fitness ${c.n[L]}</h3>
+  <div class="num">${c.id}</div><h3>${c.n[L]}</h3>
   <div class="addr">${c.a}</div>
   ${c.h?`<div class="hrs">${t.hours}: ${t.wk} <b dir="ltr">${c.h[0]}</b> · ${t.fri} <b dir="ltr">${c.h[1]||t.closed}</b></div>`:""}
-  <div class="acts"><a href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}" target="_blank" rel="noopener">${t.route} ↗</a>${c.ph?`<a href="tel:${c.ph.replace(/ /g,"")}">${t.call} · <span dir="ltr">${c.ph}</span></a>`:""}</div>
+  <div class="acts"><a href="${c.url||`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`}" target="_blank" rel="noopener">${t.route} ↗</a>${c.ph?`<a href="tel:${c.ph.replace(/ /g,"")}">${t.call} · <span dir="ltr">${c.ph}</span></a>`:""}</div>
  </article>`).join("");
 }
 function renderKids(){
@@ -396,7 +396,7 @@ function initMap(){
  if(!window.L)return;const LF=window.L;
  MAP=LF.map("map",{scrollWheelZoom:false,zoomControl:true}).setView([36.86,7.745],12);
  LF.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAP);
- CLUBS.forEach(c=>{MK[c.id]=LF.marker([c.lat,c.lng],{icon:LF.divIcon({className:"",html:`<div class="pf" data-id="${c.id}">${c.id}</div>`,iconSize:[34,34],iconAnchor:[17,17]}),keyboard:true,title:"Power Fitness "+c.n[L]}).addTo(MAP).on("click",()=>pick(c.id,false))});
+ CLUBS.forEach(c=>{MK[c.id]=LF.marker([c.lat,c.lng],{icon:LF.divIcon({className:"",html:`<div class="pf" data-id="${c.id}">${c.id}</div>`,iconSize:[34,34],iconAnchor:[17,17]}),keyboard:true,title:c.n[L]}).addTo(MAP).on("click",()=>pick(c.id,false))});
  MAP.fitBounds(CLUBS.map(c=>[c.lat,c.lng]),{padding:[40,40]});
  mapLabels();
 }
