@@ -9,7 +9,7 @@ http.createServer((req, res) => {
   if (!file.startsWith(root) || file.endsWith("server.js") || file.includes(`${path.sep}.`)) { res.writeHead(404); return res.end("Not found"); }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); return res.end("Not found"); }
-    res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "public, max-age=3600" });
+    res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": path.extname(file) === ".html" ? "no-cache" : "public, max-age=3600" });
     res.end(data);
   });
 }).listen(port, () => console.log(`Power Fitness running on port ${port}`));
