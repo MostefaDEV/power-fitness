@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Power Fitness</title>
-<meta name="claude:search" content="Trilingual website for Power Fitness Club DZ, a gym chain with six branches in Annaba. Visitors switch between Arabic, French and English, find each branch on Google Maps, browse the weekly kids' group timetable by branch, read the gym rules, and see photos of the gyms. Red and black sports-club look, like a gym landing page or fitness club site.">
+<meta name="claude:search" content="Trilingual website for Power Fitness Club DZ, a gym chain with six branches in Annaba. Visitors switch between Arabic, French and English, find each branch on Google Maps, browse the weekly kids' group timetable by branch, see membership prices, read the gym rules, and see photos of the gyms. Red and black sports-club look, like a gym landing page or fitness club site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -51,6 +51,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
   <a class="brand" href="#top"><img src="img/logo.jpg" alt="Power Fitness Club DZ 23"><b>POWER <span>FITNESS</span></b></a>
   <div class="links" id="links">
    <a href="#clubs" data-i="nav_clubs">Nos salles</a>
+   <a href="#plans" data-i="nav_plans">Tarifs</a>
    <a href="#kids" data-i="nav_kids">Planning enfants</a>
    <a href="#rules" data-i="nav_rules">Règlement</a>
    <a href="#gallery" data-i="nav_gallery">Galerie</a>
@@ -147,6 +148,34 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
    <div class="cards" id="cards"></div>
   </div>
   <p class="note" data-i="sample1">Positions, horaires et téléphones issus de Google Maps.</p>
+ </div>
+</section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px;align-items:stretch}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.hot{background:var(--red);border-color:var(--red)}
+.plan .badge{position:absolute;top:-13px;inset-inline-start:24px;background:#fff;color:#000;font-weight:700;font-size:13px;padding:4px 10px;border-radius:3px}
+.plan h3{font-size:26px}
+.price{font:400 54px/1 'Anton',Impact,sans-serif}
+.price small{font:700 18px var(--body);margin-inline-start:6px}
+.plan p{margin:0;color:var(--mute);font-size:15px}
+.plan.hot p{color:#fff;opacity:.9}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px;flex:1}
+.plan li{display:flex;gap:10px;align-items:baseline}
+.plan li i{font-style:normal;font-weight:700;color:var(--red);flex:none}
+.plan li.no{color:var(--mute)}.plan li.no i{color:var(--mute)}
+.plan.hot li i{color:#fff}
+.plan .btn{justify-content:center}
+.plan.hot .btn{background:#000}.plan.hot .btn:hover{background:#fff;color:#000}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:520px){.plans{grid-template-columns:1fr}}
+</style>
+<section id="plans">
+ <div class="wrap">
+  <h2 data-i="p_h">Nos abonnements</h2>
+  <p class="lead" data-i="p_p">Choisissez une activité dans votre salle, ou passez à l'abonnement Power pour vous entraîner dans les 6 salles.</p>
+  <div class="plans" id="plist"></div>
  </div>
 </section>
 
@@ -286,7 +315,7 @@ footer img{height:40px;width:auto;border-radius:3px}
 <script>
 {
 const T={
-fr:{nav_rules:"Règlement",r_h:"Règlement intérieur",r_p:"Pour que chacun s'entraîne dans de bonnes conditions, ces règles s'appliquent dans nos 6 salles.",r_b:"Télécharger le règlement (PDF)",rules:[["Respect", "Respect de tous sans exception. Les disputes et les grossièretés entraînent l'exclusion. En cas de différend, adressez-vous au coach ou aux responsables de la salle."], ["Durée des séances", "Une séance ne dépasse pas 2 h 30 pour les femmes."], ["Chaussures propres", "Une paire de chaussures de sport propres, réservée à l'entraînement et portée uniquement dans la salle."], ["Serviette obligatoire", "L'utilisation d'une serviette est obligatoire pendant l'entraînement."], ["Interdiction de fumer", "Il est interdit de fumer dans la salle, chemma comprise."], ["Ni nourriture ni café", "La nourriture et le café ne sont pas autorisés dans la salle."], ["Vestiaires", "Les vêtements se rangent dans les casiers prévus, fermés par un cadenas. Rien ne doit être accroché aux portes, posé au sol ou laissé à l'accueil."], ["Matériel", "Ne déplacez pas le matériel et remettez les appareils à leur place après usage."], ["Douches", "La durée de la douche est limitée à 3 minutes."]],nav_clubs:"Nos salles",nav_kids:"Planning enfants",nav_gallery:"Galerie",nav_shop:"Boutique",nav_contact:"Contact",
+fr:{nav_plans:"Tarifs",p_h:"Nos abonnements",p_p:"Choisissez une activité dans votre salle, ou passez à l'abonnement Power pour vous entraîner dans les 6 salles.",plans:[{"n": "Musculation", "pr": "3 000", "d": "Accès musculation dans la salle où vous êtes inscrit.", "f": [[1, "Plateau musculation"], [0, "Cardio"], [0, "Accès aux autres salles"]]}, {"n": "Cardio", "pr": "3 000", "d": "Accès cardio dans la salle où vous êtes inscrit.", "f": [[1, "Espace cardio"], [0, "Musculation"], [0, "Accès aux autres salles"]]}, {"n": "Power", "pr": "4 500", "hot": "Le plus complet", "d": "Musculation et cardio, dans toutes nos salles.", "f": [[1, "Plateau musculation"], [1, "Espace cardio"], [1, "Accès aux 6 salles d'Annaba"]]}, {"n": "Enfants", "pr": "2 500", "d": "Accès à tous les groupes enfants.", "f": [[1, "Tous les groupes enfants"], [1, "Coachs encadrants"], [1, "Voir le planning ci-dessous"]]}],join:"S'inscrire",nav_rules:"Règlement",r_h:"Règlement intérieur",r_p:"Pour que chacun s'entraîne dans de bonnes conditions, ces règles s'appliquent dans nos 6 salles.",r_b:"Télécharger le règlement (PDF)",rules:[["Respect", "Respect de tous sans exception. Les disputes et les grossièretés entraînent l'exclusion. En cas de différend, adressez-vous au coach ou aux responsables de la salle."], ["Durée des séances", "Une séance ne dépasse pas 2 h 30 pour les femmes."], ["Chaussures propres", "Une paire de chaussures de sport propres, réservée à l'entraînement et portée uniquement dans la salle."], ["Serviette obligatoire", "L'utilisation d'une serviette est obligatoire pendant l'entraînement."], ["Interdiction de fumer", "Il est interdit de fumer dans la salle, chemma comprise."], ["Ni nourriture ni café", "La nourriture et le café ne sont pas autorisés dans la salle."], ["Vestiaires", "Les vêtements se rangent dans les casiers prévus, fermés par un cadenas. Rien ne doit être accroché aux portes, posé au sol ou laissé à l'accueil."], ["Matériel", "Ne déplacez pas le matériel et remettez les appareils à leur place après usage."], ["Douches", "La durée de la douche est limitée à 3 minutes."]],nav_clubs:"Nos salles",nav_kids:"Planning enfants",nav_gallery:"Galerie",nav_shop:"Boutique",nav_contact:"Contact",
 hero_tag:"Club DZ 23 · Annaba",hero_h:"Entraîne-toi <em>plus fort.</em>",hero_p:"6 salles à Annaba, du matériel professionnel Hoist, des coachs diplômés et des groupes encadrés pour les enfants dès 5 ans.",hero_b1:"Trouver ma salle",hero_b2:"Planning enfants",
 st1:"salles à Annaba",st2:"jours d'ouverture",st3:"groupes enfants / semaine",st4:"ans, âge minimum",
 dis_h:"Tout pour progresser",
@@ -299,7 +328,7 @@ days:["Samedi","Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi"],
 disc:[["Musculation","Plateau Hoist complet, charges libres, racks et zone fonctionnelle."],["Cardio & RPM","Tapis, elliptiques et vélos Inspire IC2 pour les cours de RPM."],["Sports de combat","Tatamis, MMA, grappling, boxe et karaté pour tous niveaux."],["Danse & enfants","Salle parquet pour la danse classique et les groupes enfants."]],
 acts:{ballet:"Danse classique",grap:"Grappling / MMA",kara:"Karaté",gym:"Gymnastique",boxe:"Boxe éducative"},
 gal:["Plateau fonctionnel","Espace musculation","Salle RPM","Danse classique enfants","Tatamis combat","Boutique nutrition"]},
-en:{nav_rules:"Rules",r_h:"Gym rules",r_p:"So everyone can train in good conditions, these rules apply in all 6 of our gyms.",r_b:"Download the rules (PDF)",rules:[["Respect", "Respect everyone, without exception. Fighting or foul language means expulsion. If any dispute arises, contact the coach or the gym staff."], ["Session length", "A training session must not exceed 2.5 hours for women."], ["Clean shoes", "Bring a clean pair of sports shoes kept for training and worn only inside the gym."], ["Towel required", "Using a towel during training is mandatory."], ["No smoking", "Smoking is forbidden inside the gym, including chemma (snuff)."], ["No food or coffee", "Food and coffee are not allowed inside the gym."], ["Lockers", "Clothes go in the lockers provided, closed with a padlock. Nothing may be hung on doors, left on the floor or at reception."], ["Equipment", "Don't move equipment around, and put machines back in place after use."], ["Showers", "Shower time is limited to 3 minutes."]],nav_clubs:"Our gyms",nav_kids:"Kids schedule",nav_gallery:"Gallery",nav_shop:"Shop",nav_contact:"Contact",
+en:{nav_plans:"Pricing",p_h:"Our memberships",p_p:"Pick one activity at your gym, or go Power to train at all 6 gyms.",plans:[{"n": "Strength", "pr": "3,000", "d": "Strength training at the gym you signed up at.", "f": [[1, "Strength floor"], [0, "Cardio"], [0, "Access to other gyms"]]}, {"n": "Cardio", "pr": "3,000", "d": "Cardio at the gym you signed up at.", "f": [[1, "Cardio area"], [0, "Strength"], [0, "Access to other gyms"]]}, {"n": "Power", "pr": "4,500", "hot": "Best value", "d": "Strength and cardio, at every one of our gyms.", "f": [[1, "Strength floor"], [1, "Cardio area"], [1, "Access to all 6 gyms in Annaba"]]}, {"n": "Kids", "pr": "2,500", "d": "Access to all kids groups.", "f": [[1, "All kids groups"], [1, "Supervised by coaches"], [1, "See the schedule below"]]}],join:"Sign up",nav_rules:"Rules",r_h:"Gym rules",r_p:"So everyone can train in good conditions, these rules apply in all 6 of our gyms.",r_b:"Download the rules (PDF)",rules:[["Respect", "Respect everyone, without exception. Fighting or foul language means expulsion. If any dispute arises, contact the coach or the gym staff."], ["Session length", "A training session must not exceed 2.5 hours for women."], ["Clean shoes", "Bring a clean pair of sports shoes kept for training and worn only inside the gym."], ["Towel required", "Using a towel during training is mandatory."], ["No smoking", "Smoking is forbidden inside the gym, including chemma (snuff)."], ["No food or coffee", "Food and coffee are not allowed inside the gym."], ["Lockers", "Clothes go in the lockers provided, closed with a padlock. Nothing may be hung on doors, left on the floor or at reception."], ["Equipment", "Don't move equipment around, and put machines back in place after use."], ["Showers", "Shower time is limited to 3 minutes."]],nav_clubs:"Our gyms",nav_kids:"Kids schedule",nav_gallery:"Gallery",nav_shop:"Shop",nav_contact:"Contact",
 hero_tag:"Club DZ 23 · Annaba",hero_h:"Train <em>harder.</em>",hero_p:"6 gyms across Annaba, professional Hoist equipment, certified coaches and supervised groups for kids from age 5.",hero_b1:"Find my gym",hero_b2:"Kids schedule",
 st1:"gyms in Annaba",st2:"days a week",st3:"kids groups / week",st4:"years, minimum age",
 dis_h:"Everything you need to progress",
@@ -312,7 +341,7 @@ days:["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],
 disc:[["Strength","Full Hoist floor, free weights, racks and a functional zone."],["Cardio & RPM","Treadmills, ellipticals and Inspire IC2 bikes for RPM classes."],["Combat sports","Mats for MMA, grappling, boxing and karate, all levels."],["Dance & kids","Wooden-floor studio for ballet and kids groups."]],
 acts:{ballet:"Ballet",grap:"Grappling / MMA",kara:"Karate",gym:"Gymnastics",boxe:"Youth boxing"},
 gal:["Functional floor","Strength area","RPM studio","Kids ballet","Combat mats","Nutrition shop"]},
-ar:{nav_rules:"القانون الداخلي",r_h:"القانون الداخلي للقاعة",r_p:"حتى يتدرب الجميع في ظروف جيدة، تُطبق هذه القواعد في قاعاتنا الست.",r_b:"تحميل القانون الداخلي (PDF)",rules:[["الاحترام", "احترام الجميع داخل القاعة دون استثناء، كما أن الشجار والتفوه بالكلام الفاحش داخل القاعة يعرض صاحبه للطرد. وفي حالة حدوث أي خلاف يرجى الاتصال بالمدرب أو المشرفين على القاعة."], ["مدة الحصة", "مدة الحصة الرياضية لا تتجاوز الساعتين ونصف للنساء."], ["الحذاء الرياضي", "تخصيص حذاء رياضي نظيف للتدرب داخل القاعة وارتداؤه داخل القاعة."], ["المنشفة", "ضرورة استعمال منشفة أثناء التدريب."], ["ممنوع التدخين", "التدخين ممنوع داخل القاعة وخاصة الشمة."], ["الأكل والقهوة", "لا يسمح بإدخال الأكل والقهوة داخل القاعة."], ["الملابس", "توضع الملابس داخل الأماكن المخصصة لها مع استعمال القفل، ولا يسمح بتعليق أي شيء فوق الأبواب أو على الأرض أو في الاستقبال."], ["العتاد الرياضي", "لا يسمح بتغيير العتاد الرياضي من مكانه، ويجب إعادة الأجهزة إلى مكانها بعد استعمالها."], ["الاستحمام", "مدة الاستحمام 3 دقائق."]],nav_clubs:"قاعاتنا",nav_kids:"برنامج الأطفال",nav_gallery:"الصور",nav_shop:"المتجر",nav_contact:"اتصل بنا",
+ar:{nav_plans:"الأسعار",p_h:"اشتراكاتنا",p_p:"اختر نشاطاً واحداً في قاعتك، أو اشترك في Power لتتدرب في القاعات الست.",plans:[{"n": "كمال الأجسام", "pr": "3000", "d": "التدرب على كمال الأجسام في القاعة التي سجلت فيها فقط.", "f": [[1, "فضاء كمال الأجسام"], [0, "الكارديو"], [0, "الدخول إلى القاعات الأخرى"]]}, {"n": "كارديو", "pr": "3000", "d": "التدرب على الكارديو في القاعة التي سجلت فيها فقط.", "f": [[1, "فضاء الكارديو"], [0, "كمال الأجسام"], [0, "الدخول إلى القاعات الأخرى"]]}, {"n": "Power", "pr": "4500", "hot": "الأكثر شمولاً", "d": "كمال الأجسام والكارديو في كل قاعاتنا.", "f": [[1, "فضاء كمال الأجسام"], [1, "فضاء الكارديو"], [1, "الدخول إلى القاعات الست في عنابة"]]}, {"n": "الأطفال", "pr": "2500", "d": "الدخول إلى كل أفواج الأطفال.", "f": [[1, "كل أفواج الأطفال"], [1, "تأطير من المدربين"], [1, "البرنامج في الأسفل"]]}],join:"سجّل الآن",nav_rules:"القانون الداخلي",r_h:"القانون الداخلي للقاعة",r_p:"حتى يتدرب الجميع في ظروف جيدة، تُطبق هذه القواعد في قاعاتنا الست.",r_b:"تحميل القانون الداخلي (PDF)",rules:[["الاحترام", "احترام الجميع داخل القاعة دون استثناء، كما أن الشجار والتفوه بالكلام الفاحش داخل القاعة يعرض صاحبه للطرد. وفي حالة حدوث أي خلاف يرجى الاتصال بالمدرب أو المشرفين على القاعة."], ["مدة الحصة", "مدة الحصة الرياضية لا تتجاوز الساعتين ونصف للنساء."], ["الحذاء الرياضي", "تخصيص حذاء رياضي نظيف للتدرب داخل القاعة وارتداؤه داخل القاعة."], ["المنشفة", "ضرورة استعمال منشفة أثناء التدريب."], ["ممنوع التدخين", "التدخين ممنوع داخل القاعة وخاصة الشمة."], ["الأكل والقهوة", "لا يسمح بإدخال الأكل والقهوة داخل القاعة."], ["الملابس", "توضع الملابس داخل الأماكن المخصصة لها مع استعمال القفل، ولا يسمح بتعليق أي شيء فوق الأبواب أو على الأرض أو في الاستقبال."], ["العتاد الرياضي", "لا يسمح بتغيير العتاد الرياضي من مكانه، ويجب إعادة الأجهزة إلى مكانها بعد استعمالها."], ["الاستحمام", "مدة الاستحمام 3 دقائق."]],nav_clubs:"قاعاتنا",nav_kids:"برنامج الأطفال",nav_gallery:"الصور",nav_shop:"المتجر",nav_contact:"اتصل بنا",
 hero_tag:"Club DZ 23 · عنابة",hero_h:"تدرّب <em>بقوة أكبر.</em>",hero_p:"6 قاعات في عنابة، معدات Hoist احترافية، مدربون معتمدون وأفواج مؤطرة للأطفال ابتداءً من 5 سنوات.",hero_b1:"اعثر على قاعتي",hero_b2:"برنامج الأطفال",
 st1:"قاعات في عنابة",st2:"أيام في الأسبوع",st3:"فوجاً للأطفال أسبوعياً",st4:"سنوات، السن الأدنى",
 dis_h:"كل ما تحتاجه للتقدم",
@@ -380,6 +409,7 @@ function apply(){
  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==L));
  $("#disc").innerHTML=t.disc.map(d=>`<div><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join("");
  $("#rlist").innerHTML=t.rules.map(r=>`<li><div><b>${r[0]}</b><span>${r[1]}</span></div></li>`).join("");
+ $("#plist").innerHTML=t.plans.map(p=>`<div class="plan${p.hot?" hot":""}">${p.hot?`<span class="badge">${p.hot}</span>`:""}<h3>${p.n}</h3><div class="price"><span dir="ltr">${p.pr}</span><small>${L=="ar"?"دج":"DA"}</small></div><p>${p.d}</p><ul>${p.f.map(f=>`<li class="${f[0]?"":"no"}"><i>${f[0]?"✓":"✕"}</i>${f[1]}</li>`).join("")}</ul><a class="btn" href="#contact">${t.join}</a></div>`).join("");
  renderClubs();showMap();renderKids();renderGal();
  try{localStorage.setItem("pf_lang",L)}catch(e){}
 }
